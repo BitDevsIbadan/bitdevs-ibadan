@@ -1,6 +1,11 @@
 {% set venue = config.extra %}
 <div class="Location">
     <h3>Location</h3>
+    {# a post can set location in [extra], like "Virtual", to skip the venue and map #}
+    {% if page.extra.location %}
+    <p>{{ page.extra.location }}</p>
+    {% if page.extra.location_link %}<p><a href="{{ page.extra.location_link }}" target="_blank" rel="noopener nofollow">Join the call</a></p>{% endif %}
+    {% else %}
     <p>
         {{ venue.venue_name }}, {{ venue.venue_address }}
         {% if venue.venue_hint %}<br>{{ venue.venue_hint }}{% endif %}
@@ -21,6 +26,7 @@
     {% set north = venue.venue_lat + 0.004 %}
     <iframe class="Location-map" title="Map of {{ venue.venue_name }}" loading="lazy"
             src="https://www.openstreetmap.org/export/embed.html?bbox={{ west | round(precision=5) }},{{ south | round(precision=5) }},{{ east | round(precision=5) }},{{ north | round(precision=5) }}&layer=mapnik&marker={{ venue.venue_lat }},{{ venue.venue_lng }}"></iframe>
+    {% endif %}
     {% endif %}
     <hr>
 </div>

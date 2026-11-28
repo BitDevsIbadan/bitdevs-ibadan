@@ -44,7 +44,7 @@ Short welcome note, thanks to sponsors and hosts.
 * [Title of the pull request](https://github.com/bitcoin/bitcoin/pull/...)
 ```
 
-The venue, map and directions are added automatically from `config.toml`, so you don't need to repeat them in each post. `luma` is optional; leave it out if there's no event page.
+The venue, map and directions are added automatically from `config.toml`, so you don't need to repeat them in each post. `luma` is optional; leave it out if there's no event page. For an online meetup, add `location = "Virtual"` under `[extra]` to replace the venue and map, and optionally `location_link = "https://..."` for a "Join the call" link.
 
 Use the same sections as other BitDevs chapters where they fit: General News, Mailing List Posts, Delving Bitcoin Posts, Bitcoin Core, Lightning, and so on. To prepare a meetup in advance without publishing it, add `draft = true` under `template` and remove it when it's ready. Until a post is published, the home page shows the next last Saturday of the month as the upcoming meetup on its own.
 
